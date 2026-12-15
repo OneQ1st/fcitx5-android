@@ -46,9 +46,14 @@ class CandidateItemUi(override val ctx: Context, val theme: Theme) : Ui {
     }
 
     fun updateCandidate(candidate: CandidateWord, isFirst: Boolean = false) {
-        // WeChat Input Method style: the first (preferred) candidate is green
+        // WeChat Input Method style: the first (preferred) candidate is green.
+        // Set color/typeface directly: AutoScaleTextView.setText skips updates
+        // when only spans change, so span-only styling can stay stale.
         val fg = if (isFirst) theme.accentKeyBackgroundColor else theme.candidateTextColor
         val altFg = theme.candidateCommentColor
+        text.setTextColor(fg)
+        text.typeface = if (isFirst) android.graphics.Typeface.DEFAULT_BOLD
+        else android.graphics.Typeface.DEFAULT
         text.text = buildSpannedString {
             color(fg) {
                 if (isFirst) bold { append(candidate.text) } else append(candidate.text)

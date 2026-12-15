@@ -145,7 +145,7 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
         val keepLettersUppercase = switch(
             R.string.keep_keyboard_letters_uppercase,
             "keep_keyboard_letters_uppercase",
-            false
+            true
         )
 
         val showVoiceInputButton =

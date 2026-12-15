@@ -99,7 +99,7 @@ class ThemePrefs(sharedPreferences: SharedPreferences) :
     val punctuationPosition = enumList(
         R.string.punctuation_position,
         "punctuation_position",
-        PunctuationPosition.None
+        PunctuationPosition.Bottom
     )
 
     enum class NavbarBackground(override val stringRes: Int) : ManagedPreferenceEnum {
