@@ -158,12 +158,13 @@ class CommaKey(
     percentWidth: Float,
     variant: Variant,
 ) : KeyDef(
-    Appearance.ImageText(
+    // WeChat Input Method style: period above comma
+    Appearance.AltText(
         displayText = ",",
+        altText = ".",
         textSize = 23f,
         percentWidth = percentWidth,
-        variant = variant,
-        src = R.drawable.ic_baseline_tag_faces_24
+        variant = variant
     ),
     setOf(
         Behavior.Press(KeyAction.FcitxKeyAction(","))

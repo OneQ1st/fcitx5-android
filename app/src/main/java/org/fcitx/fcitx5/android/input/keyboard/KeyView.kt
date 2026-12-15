@@ -352,7 +352,7 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
             bottomToBottom = unset; bottomMargin = 0
             rightMargin = 0
             // set
-            topToTop = parentId; topMargin = dp(4)
+            topToTop = parentId; topMargin = dp(5)
             leftToLeft = parentId
             rightToRight = parentId
         }
@@ -360,8 +360,8 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
             // reset
             bottomToTop = unset
             // set
-            topToBottom = altText.existingOrNewId; topMargin = dp(-3)
-            bottomToBottom = parentId; bottomMargin = dp(4)
+            topToBottom = altText.existingOrNewId; topMargin = dp(-4)
+            bottomToBottom = parentId; bottomMargin = dp(5)
         }
     }
 
