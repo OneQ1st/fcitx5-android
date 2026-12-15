@@ -505,6 +505,14 @@ class Fcitx(private val context: Context) : FcitxAPI, FcitxLifecycleOwner {
             // this method runs in same thread with `startupFcitx`
             // block it will also block fcitx
             onFirstRun()
+            // WeChat Input Method style: start with Chinese Pinyin when available
+            val enabled = listInputMethods()?.map { it.uniqueName } ?: emptyList()
+            if ("pinyin" in enabled) {
+                setInputMethod("pinyin")
+            } else if (availableInputMethods()?.any { it.uniqueName == "pinyin" } == true) {
+                setEnabledInputMethods((enabled + "pinyin").toTypedArray())
+                setInputMethod("pinyin")
+            }
             unregisterFcitxEventHandler(::handleFirstRunReadyEvent)
         }
     }

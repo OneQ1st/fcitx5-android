@@ -6,6 +6,66 @@ package org.fcitx.fcitx5.android.data.theme
 
 object ThemePreset {
 
+    /**
+     * WeChat Input Method (WeType) style light theme:
+     * white keys with bottom shadow on light gray, WeChat green accent.
+     */
+    val WeTypeLight = Theme.Builtin(
+        name = "WeTypeLight",
+        isDark = false,
+        backgroundColor = 0xffe8e9ec,
+        barColor = 0xffffffff,
+        keyboardColor = 0xffe8e9ec,
+        keyBackgroundColor = 0xffffffff,
+        keyTextColor = 0xff1a1a1a,
+        candidateTextColor = 0xff1a1a1a,
+        candidateLabelColor = 0xff1a1a1a,
+        candidateCommentColor = 0xff8a8f98,
+        altKeyBackgroundColor = 0xffc9ccd1,
+        altKeyTextColor = 0xff1a1a1a,
+        accentKeyBackgroundColor = 0xff07c160,
+        accentKeyTextColor = 0xffffffff,
+        keyPressHighlightColor = 0x14000000,
+        keyShadowColor = 0xffb9bdc4,
+        popupBackgroundColor = 0xffffffff,
+        popupTextColor = 0xff1a1a1a,
+        spaceBarColor = 0xffffffff,
+        dividerColor = 0xffd8dade,
+        clipboardEntryColor = 0xffffffff,
+        genericActiveBackgroundColor = 0xff07c160,
+        genericActiveForegroundColor = 0xffffffff
+    )
+
+    /**
+     * WeChat Input Method (WeType) style dark theme:
+     * medium gray letter keys, darker function keys, WeChat green accent.
+     */
+    val WeTypeDark = Theme.Builtin(
+        name = "WeTypeDark",
+        isDark = true,
+        backgroundColor = 0xff2b2b2b,
+        barColor = 0xff2b2b2b,
+        keyboardColor = 0xff2b2b2b,
+        keyBackgroundColor = 0xff5c5c5c,
+        keyTextColor = 0xffffffff,
+        candidateTextColor = 0xffffffff,
+        candidateLabelColor = 0xffffffff,
+        candidateCommentColor = 0xff9a9aa0,
+        altKeyBackgroundColor = 0xff3a3a3c,
+        altKeyTextColor = 0xffffffff,
+        accentKeyBackgroundColor = 0xff07c160,
+        accentKeyTextColor = 0xffffffff,
+        keyPressHighlightColor = 0x33ffffff,
+        keyShadowColor = 0xff1f1f1f,
+        popupBackgroundColor = 0xff3a3a3c,
+        popupTextColor = 0xffffffff,
+        spaceBarColor = 0xff5c5c5c,
+        dividerColor = 0x1fffffff,
+        clipboardEntryColor = 0xff3a3a3c,
+        genericActiveBackgroundColor = 0xff07c160,
+        genericActiveForegroundColor = 0xffffffff
+    )
+
     val MaterialLight = Theme.Builtin(
         name = "MaterialLight",
         isDark = false,

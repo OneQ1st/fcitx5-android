@@ -6,6 +6,7 @@
 package org.fcitx.fcitx5.android.input.candidates
 
 import android.content.Context
+import androidx.core.text.bold
 import androidx.core.text.buildSpannedString
 import androidx.core.text.color
 import org.fcitx.fcitx5.android.core.CandidateWord
@@ -44,12 +45,13 @@ class CandidateItemUi(override val ctx: Context, val theme: Theme) : Ui {
         })
     }
 
-    fun updateCandidate(candidate: CandidateWord) {
-        val fg = theme.candidateTextColor
+    fun updateCandidate(candidate: CandidateWord, isFirst: Boolean = false) {
+        // WeChat Input Method style: the first (preferred) candidate is green
+        val fg = if (isFirst) theme.accentKeyBackgroundColor else theme.candidateTextColor
         val altFg = theme.candidateCommentColor
         text.text = buildSpannedString {
             color(fg) {
-                append(candidate.text)
+                if (isFirst) bold { append(candidate.text) } else append(candidate.text)
             }
             if (candidate.comment.isNotBlank()) {
                 if (candidate.spaceBetweenComment) {

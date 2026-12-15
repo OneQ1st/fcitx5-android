@@ -173,6 +173,11 @@ class CommaKey(
         Popup.Menu(
             arrayOf(
                 Popup.Menu.Item(
+                    "。",
+                    R.drawable.ic_wetype_period,
+                    KeyAction.FcitxKeyAction(".")
+                ),
+                Popup.Menu.Item(
                     "Emoji",
                     R.drawable.ic_baseline_tag_faces_24,
                     KeyAction.PickerSwitchAction()
@@ -193,9 +198,11 @@ class CommaKey(
 )
 
 class LanguageKey : KeyDef(
-    Appearance.Image(
-        src = R.drawable.ic_baseline_language_24,
-        variant = Variant.AltForeground,
+    Appearance.Text(
+        displayText = "中/英",
+        textSize = 13f,
+        percentWidth = 0.1f,
+        variant = Variant.Normal,
         viewId = R.id.button_lang
     ),
     setOf(
@@ -219,9 +226,10 @@ class SpaceKey : KeyDef(
     )
 )
 
-class ReturnKey(percentWidth: Float = 0.15f) : KeyDef(
-    Appearance.Image(
-        src = R.drawable.ic_baseline_keyboard_return_24,
+class ReturnKey(percentWidth: Float = 0.17f) : KeyDef(
+    Appearance.Text(
+        displayText = "换行",
+        textSize = 17f,
         percentWidth = percentWidth,
         variant = Variant.Accent,
         border = Border.Special,

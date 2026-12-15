@@ -8,6 +8,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.view.View
 import androidx.annotation.Keep
+import androidx.core.text.bold
+import androidx.core.text.buildSpannedString
+import androidx.core.text.color
+import androidx.core.text.scale
 import androidx.core.view.allViews
 import org.fcitx.fcitx5.android.R
 import org.fcitx.fcitx5.android.core.InputMethodEntry
@@ -16,6 +20,7 @@ import org.fcitx.fcitx5.android.core.KeyStates
 import org.fcitx.fcitx5.android.data.prefs.AppPrefs
 import org.fcitx.fcitx5.android.data.prefs.ManagedPreference
 import org.fcitx.fcitx5.android.data.theme.Theme
+import org.fcitx.fcitx5.android.input.broadcast.ReturnKeyDrawableComponent
 import org.fcitx.fcitx5.android.input.popup.PopupAction
 import splitties.views.imageResource
 
@@ -66,11 +71,10 @@ class TextKeyboard(
                 BackspaceKey()
             ),
             listOf(
-                LayoutSwitchKey("?123", ""),
-                CommaKey(0.1f, KeyDef.Appearance.Variant.Alternative),
-                LanguageKey(),
+                LayoutSwitchKey("123", ""),
+                CommaKey(0.1f, KeyDef.Appearance.Variant.Normal),
                 SpaceKey(),
-                SymbolKey(".", 0.1f, KeyDef.Appearance.Variant.Alternative),
+                LanguageKey(),
                 ReturnKey()
             )
         )
@@ -79,9 +83,9 @@ class TextKeyboard(
     val caps: ImageKeyView by lazy { findViewById(R.id.button_caps) }
     val backspace: ImageKeyView by lazy { findViewById(R.id.button_backspace) }
     val quickphrase: ImageKeyView by lazy { findViewById(R.id.button_quickphrase) }
-    val lang: ImageKeyView by lazy { findViewById(R.id.button_lang) }
+    val lang: TextKeyView by lazy { findViewById(R.id.button_lang) }
     val space: TextKeyView by lazy { findViewById(R.id.button_space) }
-    val `return`: ImageKeyView by lazy { findViewById(R.id.button_return) }
+    val `return`: TextKeyView by lazy { findViewById(R.id.button_return) }
 
     private val showLangSwitchKey = AppPrefs.getInstance().keyboard.showLangSwitchKey
 
@@ -156,7 +160,8 @@ class TextKeyboard(
     }
 
     override fun onReturnDrawableUpdate(returnDrawable: Int) {
-        `return`.img.imageResource = returnDrawable
+        `return`.mainText.text =
+            context.getString(ReturnKeyDrawableComponent.labelResForDrawable(returnDrawable))
     }
 
     override fun onPunctuationUpdate(mapping: Map<String, String>) {
@@ -165,12 +170,28 @@ class TextKeyboard(
     }
 
     override fun onInputMethodUpdate(ime: InputMethodEntry) {
-        space.mainText.text = buildString {
-            append(ime.displayName)
-            ime.subMode.run { label.ifEmpty { name.ifEmpty { null } } }?.let { append(" ($it)") }
-        }
+        // WeChat Input Method style: blank space bar, 中/英 toggle shows current language
+        space.mainText.text = ""
+        updateLangKeyText(ime)
         if (capsState != CapsState.None) {
             switchCapsState()
+        }
+    }
+
+    private fun updateLangKeyText(ime: InputMethodEntry) {
+        val chinese = ime.languageCode.startsWith("zh") || ime.languageCode.startsWith("yue")
+        val activeColor = theme.keyTextColor
+        val inactiveColor = theme.candidateCommentColor
+        lang.mainText.text = buildSpannedString {
+            if (chinese) {
+                bold { color(activeColor) { append("中") } }
+                scale(0.8f) { color(inactiveColor) { append("/") } }
+                scale(0.8f) { color(inactiveColor) { append("英") } }
+            } else {
+                scale(0.8f) { color(inactiveColor) { append("中") } }
+                scale(0.8f) { color(inactiveColor) { append("/") } }
+                bold { color(activeColor) { append("英") } }
+            }
         }
     }
 

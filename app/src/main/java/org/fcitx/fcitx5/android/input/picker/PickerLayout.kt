@@ -21,7 +21,7 @@ import splitties.views.dsl.constraintlayout.matchConstraints
 import splitties.views.dsl.constraintlayout.topOfParent
 import splitties.views.dsl.core.add
 import splitties.views.dsl.core.view
-import splitties.views.imageResource
+import org.fcitx.fcitx5.android.input.broadcast.ReturnKeyDrawableComponent
 
 @SuppressLint("ViewConstructor")
 class PickerLayout(context: Context, theme: Theme, switchKey: KeyDef) :
@@ -52,10 +52,11 @@ class PickerLayout(context: Context, theme: Theme, switchKey: KeyDef) :
             )
         )
 
-        val `return`: ImageKeyView by lazy { findViewById(R.id.button_return) }
+        val `return`: TextKeyView by lazy { findViewById(R.id.button_return) }
 
         override fun onReturnDrawableUpdate(returnDrawable: Int) {
-            `return`.img.imageResource = returnDrawable
+            `return`.mainText.text =
+                context.getString(ReturnKeyDrawableComponent.labelResForDrawable(returnDrawable))
         }
     }
 

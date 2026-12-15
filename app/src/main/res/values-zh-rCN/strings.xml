@@ -292,6 +292,13 @@
     <string name="hide_candidates_list">隐藏</string>
     <string name="switch_to_voice_input">切换到语音输入</string>
     <string name="hide_keyboard">隐藏键盘</string>
+    <string name="return_action_send">发送</string>
+    <string name="return_action_search">搜索</string>
+    <string name="return_action_go">前往</string>
+    <string name="return_action_next">下一个</string>
+    <string name="return_action_previous">上一个</string>
+    <string name="return_action_done">完成</string>
+    <string name="return_action_newline">换行</string>
     <string name="private_mode">隐私模式（点击以切换工具栏）</string>
     <string name="hide_toolbar">隐藏工具栏</string>
     <string name="expand_toolbar">展开工具栏</string>

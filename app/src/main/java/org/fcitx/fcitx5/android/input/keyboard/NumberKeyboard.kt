@@ -8,9 +8,9 @@ import android.annotation.SuppressLint
 import android.content.Context
 import org.fcitx.fcitx5.android.R
 import org.fcitx.fcitx5.android.data.theme.Theme
+import org.fcitx.fcitx5.android.input.broadcast.ReturnKeyDrawableComponent
 import org.fcitx.fcitx5.android.input.picker.PickerWindow
 import org.fcitx.fcitx5.android.input.popup.PopupAction
-import splitties.views.imageResource
 
 @SuppressLint("ViewConstructor")
 class NumberKeyboard(
@@ -21,46 +21,57 @@ class NumberKeyboard(
     companion object {
         const val Name = "Number"
 
+        // WeChat Input Method style numeric panel
         val Layout: List<List<KeyDef>> = listOf(
             listOf(
-                NumPadKey("+", 0xffab, 23f, 0.15f, KeyDef.Appearance.Variant.Alternative),
-                NumPadKey("1", 0xffb1, 30f, 0f),
-                NumPadKey("2", 0xffb2, 30f, 0f),
-                NumPadKey("3", 0xffb3, 30f, 0f),
-                NumPadKey("/", 0xffaf, 23f, 0.15f, KeyDef.Appearance.Variant.Alternative),
+                NumPadKey("1", 0xffb1, 23f, 0.1f),
+                NumPadKey("2", 0xffb2, 23f, 0.1f),
+                NumPadKey("3", 0xffb3, 23f, 0.1f),
+                NumPadKey("4", 0xffb4, 23f, 0.1f),
+                NumPadKey("5", 0xffb5, 23f, 0.1f),
+                NumPadKey("6", 0xffb6, 23f, 0.1f),
+                NumPadKey("7", 0xffb7, 23f, 0.1f),
+                NumPadKey("8", 0xffb8, 23f, 0.1f),
+                NumPadKey("9", 0xffb9, 23f, 0.1f),
+                NumPadKey("0", 0xffb0, 23f, 0.1f)
             ),
             listOf(
-                NumPadKey("-", 0xffad, 23f, 0.15f, KeyDef.Appearance.Variant.Alternative),
-                NumPadKey("4", 0xffb4, 30f, 0f),
-                NumPadKey("5", 0xffb5, 30f, 0f),
-                NumPadKey("6", 0xffb6, 30f, 0f),
-                MiniSpaceKey()
+                SymbolKey("-", 0.1f),
+                SymbolKey("/", 0.1f),
+                SymbolKey(":", 0.1f),
+                SymbolKey(";", 0.1f),
+                SymbolKey("(", 0.1f),
+                SymbolKey(")", 0.1f),
+                SymbolKey("¥", 0.1f),
+                SymbolKey("&", 0.1f),
+                SymbolKey("@", 0.1f),
+                SymbolKey("\"", 0.1f)
             ),
             listOf(
-                NumPadKey("*", 0xffaa, 23f, 0.15f, KeyDef.Appearance.Variant.Alternative),
-                NumPadKey("7", 0xffb7, 30f, 0f),
-                NumPadKey("8", 0xffb8, 30f, 0f),
-                NumPadKey("9", 0xffb9, 30f, 0f),
-                BackspaceKey()
+                LayoutSwitchKey("#+=", PickerWindow.Key.Symbol.name, 0.16f),
+                SymbolKey(".", 0.1f),
+                SymbolKey(",", 0.1f),
+                SymbolKey("?", 0.1f),
+                SymbolKey("!", 0.1f),
+                SymbolKey("'", 0.1f),
+                SymbolKey("、", 0.1f),
+                BackspaceKey(0.24f)
             ),
             listOf(
-                LayoutSwitchKey("ABC", TextKeyboard.Name),
-                NumPadKey(",", 0xffac, 23f, 0.1f, KeyDef.Appearance.Variant.Alternative),
-                LayoutSwitchKey("!?#", PickerWindow.Key.Symbol.name, 0.13333f, KeyDef.Appearance.Variant.AltForeground),
-                NumPadKey("0", 0xffb0, 30f, 0.23334f),
-                NumPadKey("=", 0xffbd, 23f, 0.13333f, KeyDef.Appearance.Variant.AltForeground),
-                NumPadKey(".", 0xffae, 23f, 0.1f, KeyDef.Appearance.Variant.Alternative),
+                LayoutSwitchKey("ABC", TextKeyboard.Name, 0.17f),
+                SpaceKey(),
                 ReturnKey()
             )
         )
     }
 
     val backspace: ImageKeyView by lazy { findViewById(R.id.button_backspace) }
-    val space: TextKeyView by lazy { findViewById(R.id.button_mini_space) }
-    val `return`: ImageKeyView by lazy { findViewById(R.id.button_return) }
+    val space: TextKeyView by lazy { findViewById(R.id.button_space) }
+    val `return`: TextKeyView by lazy { findViewById(R.id.button_return) }
 
     override fun onReturnDrawableUpdate(returnDrawable: Int) {
-        `return`.img.imageResource = returnDrawable
+        `return`.mainText.text =
+            context.getString(ReturnKeyDrawableComponent.labelResForDrawable(returnDrawable))
     }
 
     @SuppressLint("MissingSuperCall")

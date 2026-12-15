@@ -20,6 +20,20 @@ class ReturnKeyDrawableComponent :
     companion object {
         @DrawableRes
         val DEFAULT_DRAWABLE = R.drawable.ic_baseline_keyboard_return_24
+
+        /**
+         * Text label of the return key for a given action drawable,
+         * following the WeChat Input Method style (发送/换行/完成/...).
+         */
+        fun labelResForDrawable(@DrawableRes resId: Int): Int = when (resId) {
+            R.drawable.ic_baseline_send_24 -> R.string.return_action_send
+            R.drawable.ic_baseline_search_24 -> R.string.return_action_search
+            R.drawable.ic_baseline_arrow_forward_24 -> R.string.return_action_go
+            R.drawable.ic_baseline_keyboard_tab_24 -> R.string.return_action_next
+            R.drawable.ic_baseline_keyboard_tab_reverse_24 -> R.string.return_action_previous
+            R.drawable.ic_baseline_done_24 -> R.string.return_action_done
+            else -> R.string.return_action_newline
+        }
     }
 
     private val broadcaster: InputBroadcaster by manager.must()

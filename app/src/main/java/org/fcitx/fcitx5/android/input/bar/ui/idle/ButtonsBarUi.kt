@@ -20,7 +20,8 @@ class ButtonsBarUi(override val ctx: Context, private val theme: Theme) : Ui {
 
     override val root = view(::FlexboxLayout) {
         alignItems = AlignItems.CENTER
-        justifyContent = JustifyContent.SPACE_AROUND
+        // WeChat Input Method style: toolbar icons sit on the right side
+        justifyContent = JustifyContent.FLEX_END
     }
 
     private fun toolButton(@DrawableRes icon: Int) = ToolButton(ctx, icon, theme).also {

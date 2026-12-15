@@ -43,8 +43,10 @@ class ToolButton(context: Context) : CustomGestureView(context) {
             image.rotation = value
         }
 
+    private var tintColor: Int? = null
+
     constructor(context: Context, @DrawableRes icon: Int, theme: Theme) : this(context) {
-        image.imageTintList = ColorStateList.valueOf(theme.altKeyTextColor)
+        tintColor = theme.altKeyTextColor
         setIcon(icon)
         setPressHighlightColor(theme.keyPressHighlightColor)
         add(image, lParams(wrapContent, wrapContent, gravityCenter))
@@ -52,8 +54,13 @@ class ToolButton(context: Context) : CustomGestureView(context) {
 
     fun iconAnimate(): ViewPropertyAnimator = image.animate()
 
-    fun setIcon(@DrawableRes icon: Int) {
+    fun setIcon(@DrawableRes icon: Int, tint: Boolean = true) {
+        image.imageTintList = if (tint) tintColor?.let { ColorStateList.valueOf(it) } else null
         image.imageResource = icon
+    }
+
+    fun setIconPadding(dp: Int) {
+        image.padding = dp(dp)
     }
 
     fun setPressHighlightColor(@ColorInt color: Int) {

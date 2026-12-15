@@ -64,14 +64,13 @@ class IdleUi(
         if (ctx.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_LTR) 1f else -1f
     }
 
+    // WeChat Input Method style: the logo button does not rotate
     private val menuButtonRotation
-        get() = when {
-            inPrivate -> 0f
-            currentState == State.Toolbar -> 90f * translateDirection
-            else -> -90f * translateDirection
-        }
+        get() = 0f
 
-    val menuButton = ToolButton(ctx, R.drawable.ic_baseline_expand_more_24, theme).apply {
+    val menuButton = ToolButton(ctx, R.drawable.ic_wetype_logo, theme).apply {
+        setIcon(R.drawable.ic_wetype_logo, tint = false)
+        setIconPadding(6)
         iconRotation = menuButtonRotation
     }
 
@@ -144,10 +143,13 @@ class IdleUi(
     }
 
     private fun updateMenuButtonIcon() {
-        menuButton.setIcon(
-            if (inPrivate) R.drawable.ic_view_private
-            else R.drawable.ic_baseline_expand_more_24
-        )
+        if (inPrivate) {
+            menuButton.setIcon(R.drawable.ic_view_private)
+            menuButton.setIconPadding(10)
+        } else {
+            menuButton.setIcon(R.drawable.ic_wetype_logo, tint = false)
+            menuButton.setIconPadding(6)
+        }
     }
 
     private fun updateMenuButtonContentDescription() {

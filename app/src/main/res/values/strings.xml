@@ -292,6 +292,13 @@
     <string name="hide_candidates_list">Hide candidates list</string>
     <string name="switch_to_voice_input">Switch to voice input</string>
     <string name="hide_keyboard">Hide keyboard</string>
+    <string name="return_action_send">Send</string>
+    <string name="return_action_search">Search</string>
+    <string name="return_action_go">Go</string>
+    <string name="return_action_next">Next</string>
+    <string name="return_action_previous">Previous</string>
+    <string name="return_action_done">Done</string>
+    <string name="return_action_newline">New line</string>
     <string name="private_mode">Private mode (tap to toggle toolbar)</string>
     <string name="hide_toolbar">Hide toolbar</string>
     <string name="expand_toolbar">Expand toolbar</string>

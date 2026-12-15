@@ -35,7 +35,8 @@ import splitties.views.dsl.constraintlayout.topOfParent
 import splitties.views.dsl.core.add
 import splitties.views.dsl.core.wrapContent
 import splitties.views.dsl.recyclerview.recyclerView
-import splitties.views.imageResource
+import org.fcitx.fcitx5.android.input.broadcast.ReturnKeyDrawableComponent
+import org.fcitx.fcitx5.android.input.keyboard.TextKeyView
 
 @SuppressLint("ViewConstructor")
 class ExpandedCandidateLayout(context: Context, theme: Theme) : ConstraintLayout(context) {
@@ -75,10 +76,11 @@ class ExpandedCandidateLayout(context: Context, theme: Theme) : ConstraintLayout
         val pageUpBtn: ImageKeyView by lazy { findViewById(UpBtnId) }
         val pageDnBtn: ImageKeyView by lazy { findViewById(DownBtnId) }
         val backspace: ImageKeyView by lazy { findViewById(R.id.button_backspace) }
-        val `return`: ImageKeyView by lazy { findViewById(R.id.button_return) }
+        val `return`: TextKeyView by lazy { findViewById(R.id.button_return) }
 
         override fun onReturnDrawableUpdate(returnDrawable: Int) {
-            `return`.img.imageResource = returnDrawable
+            `return`.mainText.text =
+                context.getString(ReturnKeyDrawableComponent.labelResForDrawable(returnDrawable))
         }
     }
 
