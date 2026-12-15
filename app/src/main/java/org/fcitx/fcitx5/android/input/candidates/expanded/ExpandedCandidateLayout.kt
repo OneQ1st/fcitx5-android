@@ -79,8 +79,7 @@ class ExpandedCandidateLayout(context: Context, theme: Theme) : ConstraintLayout
         val `return`: TextKeyView by lazy { findViewById(R.id.button_return) }
 
         override fun onReturnDrawableUpdate(returnDrawable: Int) {
-            `return`.mainText.text =
-                context.getString(ReturnKeyDrawableComponent.labelResForDrawable(returnDrawable))
+            applyReturnKeyStyle(`return`, returnDrawable)
         }
     }
 

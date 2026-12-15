@@ -22,6 +22,8 @@ import org.fcitx.fcitx5.android.data.prefs.ManagedPreference
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.input.keyboard.CustomGestureView.GestureType
 import org.fcitx.fcitx5.android.input.keyboard.CustomGestureView.OnGestureListener
+import org.fcitx.fcitx5.android.R
+import org.fcitx.fcitx5.android.input.broadcast.ReturnKeyDrawableComponent
 import org.fcitx.fcitx5.android.input.popup.PopupAction
 import org.fcitx.fcitx5.android.input.popup.PopupActionListener
 import splitties.dimensions.dp
@@ -490,6 +492,20 @@ abstract class BaseKeyboard(
 
     open fun onReturnDrawableUpdate(@DrawableRes returnDrawable: Int) {
         // do nothing by default
+    }
+
+    /**
+     * WeChat Input Method style return key: text label per editor action,
+     * green for primary actions (send/search/go/done...), gray for newline.
+     */
+    protected fun applyReturnKeyStyle(view: TextKeyView, @DrawableRes returnDrawable: Int) {
+        val labelRes = ReturnKeyDrawableComponent.labelResForDrawable(returnDrawable)
+        view.mainText.text = context.getString(labelRes)
+        val accent = labelRes != R.string.return_action_newline
+        view.setBackgroundVariant(accent)
+        view.mainText.setTextColor(
+            if (accent) theme.accentKeyTextColor else theme.altKeyTextColor
+        )
     }
 
     open fun onPunctuationUpdate(mapping: Map<String, String>) {

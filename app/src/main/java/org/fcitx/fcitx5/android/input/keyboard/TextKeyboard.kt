@@ -160,8 +160,7 @@ class TextKeyboard(
     }
 
     override fun onReturnDrawableUpdate(returnDrawable: Int) {
-        `return`.mainText.text =
-            context.getString(ReturnKeyDrawableComponent.labelResForDrawable(returnDrawable))
+        applyReturnKeyStyle(`return`, returnDrawable)
     }
 
     override fun onPunctuationUpdate(mapping: Map<String, String>) {

@@ -178,6 +178,24 @@ abstract class KeyView(ctx: Context, val theme: Theme, val def: KeyDef.Appearanc
         else InsetDrawable(ColorDrawable(color), hMargin, vMargin, hMargin, vMargin)
     }
 
+    /**
+     * Switch the bordered key background between accent and alternative
+     * colors (used by the return key: green for primary actions, gray
+     * for newline, WeChat Input Method style).
+     */
+    fun setBackgroundVariant(accent: Boolean) {
+        if (!bordered || def.border == Border.Off) return
+        val bkgColor = if (accent) theme.accentKeyBackgroundColor else theme.altKeyBackgroundColor
+        val borderOrShadowWidth = dp(1)
+        appearanceView.background = if (borderStroke) borderedKeyBackgroundDrawable(
+            bkgColor, theme.keyShadowColor,
+            radius, borderOrShadowWidth, hMargin, vMargin
+        ) else shadowedKeyBackgroundDrawable(
+            bkgColor, theme.keyShadowColor,
+            radius, borderOrShadowWidth, hMargin, vMargin
+        )
+    }
+
     override fun setEnabled(enabled: Boolean) {
         super.setEnabled(enabled)
         appearanceView.alpha = if (enabled) 1f else styledFloat(android.R.attr.disabledAlpha)
@@ -291,7 +309,8 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
         textDirection = View.TEXT_DIRECTION_FIRST_STRONG_LTR
         setTextColor(
             when (def.variant) {
-                Variant.Normal, Variant.AltForeground, Variant.Alternative -> theme.altKeyTextColor
+                // WeChat Input Method style: sub-key punctuation in gray
+                Variant.Normal, Variant.AltForeground, Variant.Alternative -> theme.candidateCommentColor
                 Variant.Accent -> theme.accentKeyTextColor
             }
         )
@@ -325,22 +344,24 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
     }
 
     private fun applyBottomAltTextPosition() {
-        mainText.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            // reset
-            bottomToBottom = unset
-            // set
-            topToTop = parentId; topMargin = vMargin
-            bottomToTop = altText.existingOrNewId
-        }
+        // WeChat Input Method style: small punctuation above the letter,
+        // the pair vertically centered with a tight gap
         altText.visibility = View.VISIBLE
         altText.updateLayoutParams<ConstraintLayout.LayoutParams> {
             // reset
-            topToTop = unset; topMargin = 0
+            bottomToBottom = unset; bottomMargin = 0
             rightMargin = 0
             // set
+            topToTop = parentId; topMargin = dp(4)
             leftToLeft = parentId
             rightToRight = parentId
-            bottomToBottom = parentId; bottomMargin = vMargin + dp(2)
+        }
+        mainText.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            // reset
+            bottomToTop = unset
+            // set
+            topToBottom = altText.existingOrNewId; topMargin = dp(-3)
+            bottomToBottom = parentId; bottomMargin = dp(4)
         }
     }
 
